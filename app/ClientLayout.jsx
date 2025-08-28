@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Navbar from "./components/Navbar";
+import CheckAuth from "../lib/CheckAuth";
 
 export default function ClientLayout({ children }) {
   const pathname = usePathname();
@@ -11,8 +12,10 @@ export default function ClientLayout({ children }) {
 
   return (
     <>
+    <CheckAuth>
       {!hideNavbar && <Navbar />}
       <main>{children}</main>
+      </CheckAuth>
     </>
   );
 }

@@ -60,9 +60,11 @@
 "use client";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import CheckAuth from "../../lib/CheckAuth";
 
 export default function Hero({ name, coursesCompleted = 12, achievements = 35 }) {
   return (
+    <CheckAuth>
     <motion.section
       className="relative text-center py-24 px-6 bg-gradient-to-b from-slate-50 via-white to-slate-50 overflow-hidden min-h-[80vh] flex flex-col justify-center"
       initial={{ opacity: 0, y: 30 }}
@@ -165,5 +167,6 @@ export default function Hero({ name, coursesCompleted = 12, achievements = 35 })
       <div className="absolute bottom-1/4 right-1/4 w-40 h-40 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full opacity-8 blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
       <div className="absolute top-1/2 right-1/3 w-24 h-24 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full opacity-6 blur-xl animate-pulse" style={{ animationDelay: '4s' }}></div>
     </motion.section>
+    </CheckAuth>
   );
 }

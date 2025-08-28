@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import CodeEditor from "../components/CodeEditor";
-//import CheckAuth from "@/lib/CheckAuth";
+import CheckAuth from "../../lib/CheckAuth";
 
 // Default starter code snippets for each language
 const defaultSnippets = {
@@ -54,6 +54,7 @@ export default function CompilerPage() {
   };
 
   return (
+    <CheckAuth>
       <div className="max-w-4xl mx-auto p-6">
       <h1 className="text-2xl font-bold mb-4">Online Compiler</h1>
 
@@ -91,6 +92,7 @@ export default function CompilerPage() {
       {/* Output */}
       <pre className="bg-gray-100 p-4 mt-4 rounded whitespace-pre-wrap">{output}</pre>
     </div>
+    </CheckAuth>
 
   );
 }
